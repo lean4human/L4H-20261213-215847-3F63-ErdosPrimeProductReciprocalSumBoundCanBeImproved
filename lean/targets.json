@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-215847-3F63-ErdosPrimeProductReciprocalSumBoundCanBeImproved",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "de1dfa72d786411573c1f428c858aad665b073fddfaa2fcba604cd0072da91fc",
+      "source": {
+        "revision": "d55d0211d11283151a4b748c8b251a33ed16f5ef",
+        "path": "README.md",
+        "sha256": "dad91d5b751fa2d1f3b3878a44d909f970786ff6427bbfa0c82483f8f89b3eea",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Item 4, printed page 124, equation (4.5) and the sentence immediately below it, in the 1973 North-Holland chapter. Erdős Problem 538.",
+        "prior_credit": "Paul Erdős proved the incidence upper bound. Colin Snyder’s July 2026 Star Fleet Math claim provides an admissible cap-two construction and a Lean proof of matching bounds. The pinned williamjblair/lean-proofs repository preserves the proof source."
+      },
+      "reading": {
+        "en": {
+          "statement": "Write $S(A)=\\sum_{a\\in A}1/a$. Erdős showed that for admissible sets $A$, the reciprocal sum is bounded above by a constant times $r\\log N/\\log\\log N$.\n\nCan the order in $N$ be improved for any single fixed integer $r\\ge 2$? More precisely, does there exist such an $r$ for which, for every real $\\varepsilon>0$, there is an integer $N_0\\ge 3$ such that every integer $N\\ge N_0$ and every admissible $A$ satisfy\n$$S(A)\\le \\varepsilon\\,r\\frac{\\log N}{\\log\\log N}\\,?$$",
+          "title": "Can Erdős’s reciprocal-sum bound under a prime-product representation cap be improved?",
+          "value": "The reciprocal sum emphasizes small elements of a set. Formalization fixes the number of prime-product representations and the quantifiers needed to test whether Erdős’s bound can be replaced by one of smaller order."
+        },
+        "zh": {
+          "statement": "记 $S(A)=\\sum_{a\\in A}1/a$。Erdős 证明了满足下列条件的集合 $A$ 的倒数和至多为 $r\\log N/\\log\\log N$ 的常数倍。\n\n是否存在一个固定的整数 $r\\ge 2$，使这个上界关于 $N$ 的增长阶可以降低？具体而言，是否存在这样的 $r$，使得对每个实数 $\\varepsilon>0$，都存在整数 $N_0\\ge 3$，对每个整数 $N\\ge N_0$ 和每个满足下列条件的集合 $A$ 都有\n$$S(A)\\le \\varepsilon\\,r\\frac{\\log N}{\\log\\log N}\\,?$$",
+          "title": "素数乘积表示次数受限时，Erdős 的倒数和上界能否改进？",
+          "value": "倒数和给较小的集合元素更大的权重。形式化固定素数乘积的表示次数，并明确检验 Erdős 的上界能否降阶所需的量词。"
+        }
+      }
+    }
+  }
 }
