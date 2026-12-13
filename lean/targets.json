@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "de1dfa72d786411573c1f428c858aad665b073fddfaa2fcba604cd0072da91fc",
-      "source": {
-        "revision": "c5df195b0116df1f601e3931624ec9f5fa0ff850",
-        "path": "README.md",
-        "sha256": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Item 4, printed page 124, equation (4.5) and the sentence immediately below it, in the 1973 North-Holland chapter. Erdős Problem 538.",
-        "prior_credit": "Paul Erdős proved the incidence upper bound. Colin Snyder’s July 2026 Star Fleet Math claim provides an admissible cap-two construction and a Lean proof of matching bounds. The pinned williamjblair/lean-proofs repository preserves the proof source."
-      },
       "reading": {
         "en": {
           "statement": "Write $S(A)=\\sum_{a\\in A}1/a$. Erdős showed that for admissible sets $A$, the reciprocal sum is bounded above by a constant times $r\\log N/\\log\\log N$.\n\nCan the order in $N$ be improved for any single fixed integer $r\\ge 2$? More precisely, does there exist such an $r$ for which, for every real $\\varepsilon>0$, there is an integer $N_0\\ge 3$ such that every integer $N\\ge N_0$ and every admissible $A$ satisfy\n$$S(A)\\le \\varepsilon\\,r\\frac{\\log N}{\\log\\log N}\\,?$$",
@@ -35,7 +23,43 @@
           "title": "素数乘积表示次数受限时，Erdős 的倒数和上界能否改进？",
           "value": "倒数和给较小的集合元素更大的权重。形式化固定素数乘积的表示次数，并明确检验 Erdős 的上界能否降阶所需的量词。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r = 2、N = N₀、a = 1、a = N 和表示数等于 r 都包含在内。m = 0 无合法对，空集倒数和为零，N ≥ 3 保证分母为正。",
+        "correspondence": {
+          "conclusion": "P 断言存在一个固定 r，使每个正 ε 都有阈值，此后所有可行 A 的倒数和至多为 ε 乘原增长尺度。固定外部声明支持 ¬P。",
+          "correspondence": "冻结英中题面都把 r 放在 ε、阈值、N 与 A 之前，并保留相同的上界方向。Lean 对 m = 0 的附加检查恒满足，有限素数搜索由 a ≥ 1 保证穷尽。",
+          "definitions": "有限集 A 对应严格递增列出的正整数。m 的表示是素数 p 与 a ∈ A 的有序对，倒数和精确地在有理数上求和后转为实数。",
+          "hypotheses": "固定整数 r ≥ 2。A 的成员落在闭区间一至 N。对每个正整数 m 的表示数至多为 r。N ≥ 3 保证迭代自然对数为正。",
+          "reviewer": "site-review-hBaxlLBNsC1CtqwdwhRtIK4VgDJlLiOwdt1b7cCYNAE",
+          "scope": "原文的改进措辞较宽。冻结目标精确登记固定 r ≥ 2 时的 N 增长阶。Bloom 索引的最优上界措辞还允许追问精确最大值和首项常数。",
+          "source_statement": "Paul Erdős 在 1973 年 North-Holland 版印刷页 124 第 4 项先得式（4.5），随后写道“I do not know whether (4.5) can be improved.”。本题明确其固定重数上限下的降阶读法。"
+        },
+        "dependencies": "目标只导入 Mathlib。外部定理来自独立固定工程，移植时需连同等价定义和对数估计接到目标的否证声明，并由本站题仓正式 CI 验收。",
+        "domains": "r、N₀、N、m、p 与 a 的 Lean 类型是自然数，A 是自然数有限集，ε 和最终不等式属于实数。a ≥ 1 对齐正整数定义域。",
+        "evidence": {
+          "audit_sha256": "7995e84798a85e0718cab4af20bc1b68101d41a2659e5a1706fe4675e2e82101",
+          "owner_pull_request": 1,
+          "proposal_sha256": "265626f826ed8ad8a77b6cbd746a0959abecee07102e2154dab9b7d59b47e6d7"
+        },
+        "nonvacuity": "每个允许的 N 至少有空集和单元素集合 {1}。外部固定定理给出对每个充分大 N 的正下界见证，因此否证可以越过任何阈值。",
+        "preparer": "site-publication-c5df195b0116df1f601e3931624ec9f5fa0ff850",
+        "reviewer": "site-review-hBaxlLBNsC1CtqwdwhRtIK4VgDJlLiOwdt1b7cCYNAE",
+        "source_sha256": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a",
+        "target_digest": "de1dfa72d786411573c1f428c858aad665b073fddfaa2fcba604cd0072da91fc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Item 4, printed page 124, equation (4.5) and the sentence immediately below it, in the 1973 North-Holland chapter. Erdős Problem 538.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proved the incidence upper bound. Colin Snyder’s July 2026 Star Fleet Math claim provides an admissible cap-two construction and a Lean proof of matching bounds. The pinned williamjblair/lean-proofs repository preserves the proof source.",
+        "revision": "c5df195b0116df1f601e3931624ec9f5fa0ff850",
+        "sha256": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a"
+      },
+      "state": "ready",
+      "target_digest": "de1dfa72d786411573c1f428c858aad665b073fddfaa2fcba604cd0072da91fc"
     }
   }
 }
