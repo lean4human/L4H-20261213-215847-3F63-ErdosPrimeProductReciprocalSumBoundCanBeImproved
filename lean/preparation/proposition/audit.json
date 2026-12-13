@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空集得到零，元素一贡献一，条件排除元素零在有效集合中产生的总除法情形。",
+      "clause": "reciprocal-sum",
+      "conclusion": "Lean 比较的 reciprocalSum A 正是式（4.5）左边对允许元素的倒数求和。",
+      "definitions": "Finset.sum 对每个自然数元素取有理倒数，再把精确的有理总和嵌入实数。",
+      "dependencies": "这里使用 Mathlib 的 Finset.sum、有理除法和实数嵌入，算式可直接对照题面。",
+      "hypotheses": "正性来自 admissible 第一项的 1 ≤ a，所有实际参与求和的分母均为正。",
+      "nonvacuity": "当 N ≥ 3 时，单元素集合 {1} 可行且倒数和为一，求和对象可以产生正值。",
+      "quantifiers": "每个满足条件的有限集各计算一次倒数和，求和指标只遍历该集合的元素。",
+      "scope_and_credit": "倒数和取自 Erdős 的式（4.5）。Snyder 的固定声明以同一有理倒数和的实数强制转换写下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一和 N 都可成为集合元素，零不能。空集可行，其加入给全称上界增加的是零和情形。",
+      "clause": "positive-bounded-set",
+      "conclusion": "两个端点均包含，有限集与原文按严格递增次序列出的不同正整数一一对应。",
+      "definitions": "Finset ℕ 具有集合语义，两个自然数不等式共同表达对整数区间 {1,…,N} 的包含。",
+      "dependencies": "使用 Mathlib 的 Finset 成员关系和自然数次序，无须假定关于元素密度或素因子的定理。",
+      "hypotheses": "允许的集合只需包含于这个闭整数区间，并同时满足另一个关于乘积表示重数的条件。",
+      "nonvacuity": "N 至少为三。空集及单元素集合 {1} 均满足元素上下界与任意 r ≥ 2 的表示限制。",
+      "quantifiers": "每个固定的 N 下，对当前有限集 A 的每个成员 a 分别施加两个界。",
+      "scope_and_credit": "印刷页第 124 页式（4.5）对 aᵢ ≤ n 求和，原文的严格递增排列在目标中由集合去重表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "额外检查 m = 0 时没有素数乘正整数的表示。m = 1 也无表示，p = m 在 a = 1 时可出现。",
+      "clause": "representation-cap",
+      "conclusion": "筛选后计数允许等于 r。m 无统一上界，合法表示中的素数也无独立的 p ≤ N 限制。",
+      "definitions": "笛卡尔积给出 p ≤ m 和 a ∈ A 的候选，筛选只保留素数 p 与等式 m = p·a 同时成立的对。",
+      "dependencies": "使用 Mathlib 的 Nat.Prime、Finset.range、product、filter 与 card。范围完备性由 a ≥ 1 保证。",
+      "hypotheses": "集合成员有 a ≥ 1，所以任一实际表示均有 p ≤ p·a = m，有限搜索包括全部候选素数。",
+      "nonvacuity": "例如 N ≥ 3 时，A = {2,3} 的 m = 6 有 (2,3) 和 (3,2) 两个表示，恰达到重数二。",
+      "quantifiers": "重数界对每个 m 都成立。固定 m 后，数出乘积恰为 m 的不同有序对 (p,a)。",
+      "scope_and_credit": "Erdős 在推导上界时对辅助素数和取 p ≤ N，重数假设仍对每个乘积成立。固定外部声明使用同样的表示计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 2 在范围内，r = 1 与 ε = 0 在范围外。阈值可随 r 和 ε 变化而统一覆盖后续 N 和 A。",
+      "clause": "fixed-cap-and-threshold",
+      "conclusion": "命题询问至少一个固定上限是否允许降阶。否证需要对每个 r ≥ 2 提供一个正 ε 使后续上界失败。",
+      "definitions": "这是固定 r 时可行集合最大倒数和相对于 r·log N/log log N 的一致小 o 判据。",
+      "dependencies": "量词直接用自然数和实数表达。重数上限的单调性来自对筛选计数使用不等式传递性。",
+      "hypotheses": "r ≥ 2 在 ε 的量词外，N₀ ≥ 3 为后续的实对数运算提供正分母。",
+      "nonvacuity": "上限二的合法集合对所有更大上限也合法。因此上限二的同阶下界已经足以排除任意固定 r 的降阶。",
+      "quantifiers": "先选一个 r 并保持固定，然后全称量化实数 ε > 0，最后为给定的 r 和 ε 选阈值 N₀。",
+      "scope_and_credit": "原句问式（4.5）能否改进。题面明确采用固定 r 的增长阶解释，并沿用 Bloom 索引中的 r ≥ 2 范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = N₀ 也要检查。单个固定或有限多个 N 的失败可被抬高阈值避开，故需要任意大 N 的见证。",
+      "clause": "uniform-over-large-N-and-sets",
+      "conclusion": "否证时对任给阈值找一个不小于它的 N，再找一个超过所宣称上界的可行集合即可。",
+      "definitions": "admissible r N A 同时施加元素区间和逐乘积重数界，候选集合随 N 变化。",
+      "dependencies": "使用自然数次序以及已经定义的 admissible。表达本身无需先构造极值函数或无穷集合。",
+      "hypotheses": "当且仅当 N 达到阈值且 A 通过对应的可行性条件时，才要求这一实例满足上界。",
+      "nonvacuity": "每个允许 N 下都有可行集合。固定外部定理的下界还给出随 N 选择的见证，覆盖任意大 N。",
+      "quantifiers": "给定阈值后，每个 N ≥ N₀ 下的所有可行集合都要服从同一个 ε 上界。",
+      "scope_and_credit": "Erdős 的已知上界适用于每个可行集合。Snyder 的见证随 N 选择，恰好符合全称上界的否证所需。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号符合目标上界。N ≥ 3 排除了零分母。固定外部定理使用 log log(N+1) 的上界，换成 log log N 不改增长阶。",
+      "clause": "small-order-bound",
+      "conclusion": "Lean 的乘除表达与双语分式等值并保留弱不等号。外部下界给出严格超过该阈值的集合，故应提交否证。",
+      "definitions": "r 与 N 嵌入实数，Real.log 是自然对数。分母是先取一次自然对数，再对其结果取一次。",
+      "dependencies": "使用 Mathlib 的 Real.log、实数强制转换和运算。否证另需把固定定理中的双层自然数二进对数估计为自然迭代对数。",
+      "hypotheses": "N ≥ N₀ ≥ 3 保证 log N > 1 和 log log N > 0，ε 与 r 也是正数。",
+      "nonvacuity": "令 c = log 2/32768。充分大的 N 下外部构造达到 c·log N/log log N，取 ε = c/(2r) 得严格违反。",
+      "quantifiers": "该实数不等式位于固定 r、任意正 ε、所选阈值以及全部后续 N 和合格 A 的量词之内。",
+      "scope_and_credit": "Erdős 给出常数倍上界，Snyder 给出匹配阶。精确最优常数、渐近等价及 r 随 N 变化的联合估计属于更强问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小允许值 N = 3 时已有 log 3 > 1 和 log log 3 > 0，故公式有通常的实分析含义。",
+      "clause": "natural-logarithms",
+      "conclusion": "题面的对数底和 Lean 一致。外部下界采用的二进整数对数可以通过换底与取整估计转为同一阶。",
+      "definitions": "Mathlib 的 Real.log 在正输入上等于自然对数，迭代一次后给出分母 log log N。",
+      "dependencies": "对数定义来自 Mathlib。换底及 floor 上界只用于比较外部下界和本题的归一化表达。",
+      "hypotheses": "对所有被比较的 N，N ≥ 3，所以 N 与 log N 都为正，且迭代后的结果也为正。",
+      "nonvacuity": "比值 log N/log log N 在允许域中为正。充分大的 N 上可把同阶下界除以这个比值来统一选 ε。",
+      "quantifiers": "在每个允许的 N 上使用同一个自然对数函数，内层输入是自然数 N 的实数嵌入。",
+      "scope_and_credit": "自然对数约定明确了式（4.5）的归一化。固定增长阶结论对任何大于一的固定对数底都等价。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "265626f826ed8ad8a77b6cbd746a0959abecee07102e2154dab9b7d59b47e6d7",
+  "repository": "lean4human/L4H-20261213-215847-3F63-ErdosPrimeProductReciprocalSumBoundCanBeImproved",
+  "reviewer_operation": "site-review-hBaxlLBNsC1CtqwdwhRtIK4VgDJlLiOwdt1b7cCYNAE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核对 Paul Erdős 1973 年 North-Holland 章 PDF 第 8 页即印刷页 124。式（4.5）左侧为对 aᵢ ≤ n 的倒数和，右侧是 c₁r log n/log log n，紧接原句“I do not know whether (4.5) can be improved.”。式前的重数限制用于每个 m，辅助求和中的 p ≤ n 仅用于证明已知上界。同页 Ruzsa 构造在上半区间给出线性个元素，因此那段计数只给常数量级的倒数和下界。后续重数一段落问最大基数。固定的 E538 索引用 r ≥ 2 并写成最优上界问题。双语冻结稿明示固定重数下限为二时是否可降低 N 的增长阶。此读法保留原式的对象与表示限制。固定 Formal Conjectures 将更强的渐近等价问题留作研究目标，另列已得到的匹配阶。Snyder 的固定匹配阶定理与冻结目标的定义一致。其下界给出每个足够大 N 的可行集合，从而对每个固定重数选同一正 ε，严格违反所宣称的最终上界。",
+  "source_digest": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a",
+  "target_id": "proposition"
+}

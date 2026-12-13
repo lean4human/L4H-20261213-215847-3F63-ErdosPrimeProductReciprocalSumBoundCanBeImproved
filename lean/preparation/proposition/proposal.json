@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $S(A)=\\sum_{a\\in A}1/a$.",
+      "id": "reciprocal-sum",
+      "lean_fragment": "let reciprocalSum (A : Finset ℕ) : ℝ :=\n  ((Finset.sum A (fun a => (1 : ℚ) / (a : ℚ)) : ℚ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "集合 $A$ 满足 $A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "positive-bounded-set",
+      "lean_fragment": "(∀ a ∈ A, 1 ≤ a ∧ a ≤ N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$, at most $r$ pairs $(p,a)$ satisfy $m=pa$, with $p$ prime and $a\\in A$.",
+      "id": "representation-cap",
+      "lean_fragment": "∀ m : ℕ,\n      ((Finset.product (Finset.range (m + 1)) A).filter\n        (fun pa : ℕ × ℕ => Nat.Prime pa.1 ∧ m = pa.1 * pa.2)).card ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在这样的 $r$，使得对每个实数 $\\varepsilon>0$，都存在整数 $N_0\\ge 3$",
+      "id": "fixed-cap-and-threshold",
+      "lean_fragment": "∃ r : ℕ, 2 ≤ r ∧\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N₀ : ℕ, 3 ≤ N₀ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $N\\ge N_0$ and every admissible $A$",
+      "id": "uniform-over-large-N-and-sets",
+      "lean_fragment": "∀ N : ℕ, N₀ ≤ N →\n        ∀ A : Finset ℕ, admissible r N A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$S(A)\\le \\varepsilon\\,r\\frac{\\log N}{\\log\\log N}\\,?$$",
+      "id": "small-order-bound",
+      "lean_fragment": "reciprocalSum A ≤\n            ε * (r : ℝ) * Real.log (N : ℝ) / Real.log (Real.log (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对数均为自然对数。",
+      "id": "natural-logarithms",
+      "lean_fragment": "Real.log (N : ℝ) / Real.log (Real.log (N : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5df195b0116df1f601e3931624ec9f5fa0ff850",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether any fixed cap of at least two permits a smaller growth order. A Lean disproof must produce, for each fixed cap, a positive tolerance and admissible sets at arbitrarily large cutoffs whose sums exceed the proposed bound.",
+      "credit": "Paul Erdős proved the upper bound and asked whether it could be improved. Colin Snyder of Star Fleet Math supplied the matching lower construction at cap two and a Lean proof of matching order. Will Blair’s repository archives the proof and documents its independent build and axiom audit.",
+      "motivation": "The reciprocal sum gives more weight to smaller elements. The problem asks how strongly a fixed limit on prime-product representations constrains that sum as the range grows.",
+      "statement": "Write $S(A)=\\sum_{a\\in A}1/a$. Erdős showed that for admissible sets $A$, the reciprocal sum is bounded above by a constant times $r\\log N/\\log\\log N$.\n\nCan the order in $N$ be improved for any single fixed integer $r\\ge 2$? More precisely, does there exist such an $r$ for which, for every real $\\varepsilon>0$, there is an integer $N_0\\ge 3$ such that every integer $N\\ge N_0$ and every admissible $A$ satisfy\n$$S(A)\\le \\varepsilon\\,r\\frac{\\log N}{\\log\\log N}\\,?$$",
+      "title": "Can Erdős’s reciprocal-sum bound under a prime-product representation cap be improved?"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在一个至少为二的固定上限，使增长阶能够降低。Lean 否证需对每个固定上限给出一个正容差，并在任意大的截断范围内找到倒数和超过相应上界的可行集合。",
+      "credit": "Paul Erdős 证明了上界并提出改进问题。Star Fleet Math 的 Colin Snyder 给出重数上限为二的匹配下界构造，以及增长阶相符的 Lean 证明。Will Blair 的仓库保存了证明，并记录了独立构建和公理检查。",
+      "motivation": "倒数和给较小元素更大的权重。这个问题考察整数范围扩大时，固定的素数乘积表示重数上限能在多大程度上限制倒数和。",
+      "statement": "记 $S(A)=\\sum_{a\\in A}1/a$。Erdős 证明了满足下列条件的集合 $A$ 的倒数和至多为 $r\\log N/\\log\\log N$ 的常数倍。\n\n是否存在一个固定的整数 $r\\ge 2$，使这个上界关于 $N$ 的增长阶可以降低？具体而言，是否存在这样的 $r$，使得对每个实数 $\\varepsilon>0$，都存在整数 $N_0\\ge 3$，对每个整数 $N\\ge N_0$ 和每个满足下列条件的集合 $A$ 都有\n$$S(A)\\le \\varepsilon\\,r\\frac{\\log N}{\\log\\log N}\\,?$$",
+      "title": "素数乘积表示次数受限时，Erdős 的倒数和上界能否改进？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-215847-3F63-ErdosPrimeProductReciprocalSumBoundCanBeImproved",
+  "review_scope": {
+    "boundary_cases": "r = 2、N = N₀、a = 1、a = N 和表示数等于 r 都包含在内。m = 0 无合法对，空集倒数和为零，N ≥ 3 保证分母为正。",
+    "correspondence": {
+      "conclusion": "P 断言存在一个固定 r，使每个正 ε 都有阈值，此后所有可行 A 的倒数和至多为 ε 乘原增长尺度。固定外部声明支持 ¬P。",
+      "correspondence": "冻结英中题面都把 r 放在 ε、阈值、N 与 A 之前，并保留相同的上界方向。Lean 对 m = 0 的附加检查恒满足，有限素数搜索由 a ≥ 1 保证穷尽。",
+      "definitions": "有限集 A 对应严格递增列出的正整数。m 的表示是素数 p 与 a ∈ A 的有序对，倒数和精确地在有理数上求和后转为实数。",
+      "hypotheses": "固定整数 r ≥ 2。A 的成员落在闭区间一至 N。对每个正整数 m 的表示数至多为 r。N ≥ 3 保证迭代自然对数为正。",
+      "reviewer": "site-review-hBaxlLBNsC1CtqwdwhRtIK4VgDJlLiOwdt1b7cCYNAE",
+      "scope": "原文的改进措辞较宽。冻结目标精确登记固定 r ≥ 2 时的 N 增长阶。Bloom 索引的最优上界措辞还允许追问精确最大值和首项常数。",
+      "source_statement": "Paul Erdős 在 1973 年 North-Holland 版印刷页 124 第 4 项先得式（4.5），随后写道“I do not know whether (4.5) can be improved.”。本题明确其固定重数上限下的降阶读法。"
+    },
+    "dependencies": "目标只导入 Mathlib。外部定理来自独立固定工程，移植时需连同等价定义和对数估计接到目标的否证声明，并由本站题仓正式 CI 验收。",
+    "domains": "r、N₀、N、m、p 与 a 的 Lean 类型是自然数，A 是自然数有限集，ε 和最终不等式属于实数。a ≥ 1 对齐正整数定义域。",
+    "nonvacuity": "每个允许的 N 至少有空集和单元素集合 {1}。外部固定定理给出对每个充分大 N 的正下界见证，因此否证可以越过任何阈值。",
+    "preparer": "site-publication-c5df195b0116df1f601e3931624ec9f5fa0ff850",
+    "reviewer": "site-review-hBaxlLBNsC1CtqwdwhRtIK4VgDJlLiOwdt1b7cCYNAE",
+    "source_sha256": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a",
+    "target_digest": "de1dfa72d786411573c1f428c858aad665b073fddfaa2fcba604cd0072da91fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Item 4, printed page 124, equation (4.5) and the sentence immediately below it, in the 1973 North-Holland chapter. Erdős Problem 538.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proved the incidence upper bound. Colin Snyder’s July 2026 Star Fleet Math claim provides an admissible cap-two construction and a Lean proof of matching bounds. The pinned williamjblair/lean-proofs repository preserves the proof source.",
+    "revision": "c5df195b0116df1f601e3931624ec9f5fa0ff850",
+    "sha256": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a"
+  },
+  "source_digest": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a",
+  "sources": {
+    "README.md": {
+      "sha256": "7e3a4fb78b550251aa2ecfc274a5ed8c9075e8cd0327dd00a70840513fcb793a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet admissible (r N : ℕ) (A : Finset ℕ) : Prop :=\n  (∀ a ∈ A, 1 ≤ a ∧ a ≤ N) ∧\n    ∀ m : ℕ,\n      ((Finset.product (Finset.range (m + 1)) A).filter\n        (fun pa : ℕ × ℕ => Nat.Prime pa.1 ∧ m = pa.1 * pa.2)).card ≤ r\nlet reciprocalSum (A : Finset ℕ) : ℝ :=\n  ((Finset.sum A (fun a => (1 : ℚ) / (a : ℚ)) : ℚ) : ℝ)\n∃ r : ℕ, 2 ≤ r ∧\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N₀ : ℕ, 3 ≤ N₀ ∧\n      ∀ N : ℕ, N₀ ≤ N →\n        ∀ A : Finset ℕ, admissible r N A →\n          reciprocalSum A ≤\n            ε * (r : ℝ) * Real.log (N : ℝ) / Real.log (Real.log (N : ℝ))\n\n)\n",
+    "state": "preparing",
+    "target_digest": "de1dfa72d786411573c1f428c858aad665b073fddfaa2fcba604cd0072da91fc"
+  },
+  "target_id": "proposition"
+}
